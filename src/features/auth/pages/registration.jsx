@@ -1,27 +1,22 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { useState } from 'react';
 import { Link } from "react-router-dom"
 import { Button, Checkbox, Form, Input } from 'antd';
 import axios from 'axios'
 
 function registration() {
-
-
-    const [newUser, setnewUser] = useState({
-        userName: "",
-        userEmail: "",
-        userPassword: ""
-    })
     const onFinish = async (values) => {
+
         console.log('Success:', values);
-        setnewUser({
+        const newUser = {
             userName: values.username,
             userEmail: values.email,
             userPassword: values.password
-        })
+        };
+
         try {
             const backendUrl = import.meta.env.VITE_BACKEND_API_URL
-            const res = await axios.post(backendUrl + "registration", newUser);
+            // const res = await axios.post(backendUrl + "registration", newUser);
         } catch (error) {
             console.log(error);
             console.log("user registration is invalid");
@@ -31,6 +26,7 @@ function registration() {
     const onFinishFailed = errorInfo => {
         console.log('Failed:', errorInfo);
     };
+
     return (
         <div className='w-100 vh-100 d-flex justify-content-center align-items-center'>
             <section>
@@ -68,13 +64,6 @@ function registration() {
                         <Form.Item
                             label="Password"
                             name="password"
-                            rules={[{ required: true, message: 'Please input your password!' }]}
-                        >
-                            <Input.Password />
-                        </Form.Item>
-                        <Form.Item
-                            label="Try password"
-                            name="tryPassword"
                             rules={[{ required: true, message: 'Please input your password!' }]}
                         >
                             <Input.Password />

@@ -16,7 +16,7 @@ function registration() {
 
         try {
             const backendUrl = import.meta.env.VITE_BACKEND_API_URL
-            // const res = await axios.post(backendUrl + "registration", newUser);
+            const res = await axios.post(backendUrl + "registration", newUser);
         } catch (error) {
             console.log(error);
             console.log("user registration is invalid");
